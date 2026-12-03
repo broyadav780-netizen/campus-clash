@@ -1,40 +1,65 @@
 # Campus Clash
 
-A responsive, single-page event hub for campus sports and esports.
+[![Deploy to GitHub Pages](https://github.com/broyadav780-netizen/campus-clash/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/broyadav780-netizen/campus-clash/actions/workflows/deploy-pages.yml)
+[![Live site](https://img.shields.io/badge/site-live-d4ef57?labelColor=171713)](https://broyadav780-netizen.github.io/campus-clash/)
+
+A responsive event hub for campus sports and esports. Browse the lineup, search events, filter by category or fee, and open an event to view its sample registration flow.
+
+## Preview
+
+**Live site:** [broyadav780-netizen.github.io/campus-clash](https://broyadav780-netizen.github.io/campus-clash/)
+
+## Features
+
+- Responsive landing page and event directory
+- Search plus category and fee filters
+- Sports and esports event groups
+- Accessible event cards and registration dialog
+- Custom SVG brand mark and favicon
+- Automatic GitHub Pages deployment from `main`
+
+## Tech
+
+This is a dependency-free static site built with HTML, CSS, and vanilla JavaScript. It has no package installation or build step. Google Fonts and event photography load from external services.
 
 ## Run locally
 
-Open index.html in a browser, or start a simple local server from this folder:
+You can open `index.html` directly, or serve the folder over HTTP:
 
-    python -m http.server 8000
+```sh
+python -m http.server 8000
+```
 
-Then visit http://localhost:8000.
+Open [http://localhost:8000](http://localhost:8000).
 
-There are no build tools, package installs, or JavaScript dependencies.
+## Project structure
 
-## What is included
+```text
+.
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/
+│       └── deploy-pages.yml
+├── assets/
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       └── main.js
+├── favicon.svg
+├── index.html
+├── CONTRIBUTING.md
+└── README.md
+```
 
-- Event cards grouped into sports and esports
-- Search, category, and fee filters
-- Responsive layout and custom Campus Clash mark
-- Event registration dialog for demonstration purposes
-- Sample schedule and venue details
+## Content and registration
 
-## Important content note
+The current event lineup, schedule, fees, dates, and venues are sample content. The registration dialog is a front-end demonstration: it does not send or store form submissions. Confirm event details and connect a registration service before accepting real registrations.
 
-The schedule, entry fees, times, and venue in this demo are sample content. The registration dialog does not send or save submitted details. Confirm event information and connect a registration service before using this site for real registrations.
+## Deployment
 
-Event photography loads from Unsplash, and the page uses Google Fonts when a network connection is available.
+Changes pushed to `main` trigger the [GitHub Pages workflow](.github/workflows/deploy-pages.yml). GitHub Pages is configured to publish through GitHub Actions. The deployment workflow packages the repository root and deploys it without a build step.
 
-## GitHub Pages
+## Contributing
 
-The workflow at .github/workflows/deploy-pages.yml publishes the site from the repository root whenever changes reach main. In the repository's Settings > Pages, choose GitHub Actions as the build and deployment source. After the first successful workflow run, the site will be available at:
-
-    https://broyadav780-netizen.github.io/campus-clash/
-
-## Files
-
-- index.html — page markup, styles, and interactions
-- favicon.svg — the site icon
-- .github/workflows/deploy-pages.yml — GitHub Pages deployment
-- .nojekyll — disables Jekyll processing for the static site
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and pull request guidance. Please use the repository's issue templates to report bugs or propose improvements.
