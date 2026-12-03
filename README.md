@@ -38,6 +38,8 @@ Open [http://localhost:8000](http://localhost:8000).
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   └── feature_request.yml
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/
 │       └── deploy-pages.yml
@@ -46,9 +48,12 @@ Open [http://localhost:8000](http://localhost:8000).
 │   │   └── styles.css
 │   └── js/
 │       └── main.js
+├── .editorconfig
+├── .gitignore
+├── .nojekyll
+├── CONTRIBUTING.md
 ├── favicon.svg
 ├── index.html
-├── CONTRIBUTING.md
 └── README.md
 ```
 
