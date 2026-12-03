@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta name="description" content="Find your game at Campus Clash, the campus sports and esports showdown.">
+  <title>Campus Clash — Campus Games, Big Energy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8fbf5;
+      --ink: #14231e;
+      --muted: #66736c;
+      --green: #14523f;
+      --lime: #d6f276;
+      --orange: #f47e50;
+      --line: rgba(20, 35, 30, .14);
+      --display: "Arial Black", "Arial", sans-serif;
+      --body: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    #about, #sports, #esports, #lineup, #schedule, #partners, #contact { scroll-margin-top: 96px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(214, 242, 118, .34), transparent 27rem),
+        radial-gradient(ellipse at 92% 18%, rgba(244, 126, 80, .13), transparent 30rem),
+        radial-gradient(ellipse at 26% 74%, rgba(70, 160, 125, .12), transparent 34rem),
+        linear-gradient(125deg, #fbfff3 0%, #eff8f3 52%, #fff5ee 100%);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .wrap { width: 100%; max-width: none; margin-inline: 0; }
+
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: rgba(248, 251, 245, .88);
+      backdrop-filter: blur(18px);
+      padding-inline: clamp(16px, 4vw, 64px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -.06em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: block;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      box-shadow: 0 7px 18px rgba(20, 82, 63, .18);
+      transition: transform .22s ease;
+    }
+    .brand-mark svg { display: block; width: 100%; height: 100%; }
+    .brand:hover .brand-mark { transform: rotate(-5deg) scale(1.05); }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 24px;
+      background: var(--green);
+      color: white;
+    }
+
+    .hero {
+      display: grid;
+      min-height: 590px;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: clamp(24px, 4vw, 58px);
+      padding-block: 58px 72px;
+      padding-inline: clamp(16px, 4vw, 64px);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 23px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+      content: "";
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 25px;
+      font-family: var(--display);
+      font-size: clamp(58px, 6.4vw, 92px);
+      letter-spacing: -.085em;
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    h1 span { color: var(--green); }
+    .hero-copy {
+      max-width: 450px;
+      margin-bottom: 29px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding: 14px 17px;
+      background: var(--lime);
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(20, 82, 63, .1);
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: gap .2s ease;
+    }
+    .primary-link:hover { gap: 30px; }
+    .primary-link span { font-size: 18px; }
+    .hero-art {
+      position: relative;
+      min-height: 450px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 24px;
+      background: var(--green);
+      isolation: isolate;
+      box-shadow: 0 24px 70px rgba(20, 35, 30, .16);
+    }
+    .hero-art::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10, 32, 24, .45), transparent 58%);
+      content: "";
+    }
+    .hero-art img {
+      position: absolute;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-stamp {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: grid;
+      width: 78px;
+      height: 78px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      background: rgba(20, 35, 30, .18);
+      backdrop-filter: blur(8px);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: center;
+      transform: rotate(12deg);
+    }
+    .hero-caption {
+      position: absolute;
+      right: 24px;
+      bottom: 23px;
+      left: 24px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      color: white;
+    }
+    .hero-caption strong {
+      max-width: 260px;
+      font-family: var(--display);
+      font-size: clamp(23px, 3vw, 34px);
+      letter-spacing: -.06em;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+    .hero-caption span {
+      padding: 9px 12px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 20px;
+      background: rgba(20, 35, 30, .2);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .events { padding: 93px clamp(16px, 4vw, 64px) 96px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .section-heading .eyebrow { margin-bottom: 14px; }
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 58px);
+      letter-spacing: -.075em;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+    .section-note {
+      max-width: 280px;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .event-group + .event-group { margin-top: 78px; }
+    .about {
+      display: grid;
+      width: calc(100% - clamp(32px, 8vw, 128px));
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 48px;
+      margin-block: 42px 12px;
+      margin-inline: auto;
+      padding: 42px clamp(24px, 4vw, 56px);
+      border: 1px solid rgba(23, 36, 31, .09);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(241,247,231,.78));
+      box-shadow: 0 18px 54px rgba(31, 59, 45, .07);
+    }
+    .about .eyebrow { margin-bottom: 15px; }
+    .about h2 { font-size: clamp(32px, 4vw, 46px); }
+    .about-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .about-stats {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .about-stat {
+      padding: 17px 19px;
+      border: 1px solid rgba(20, 82, 63, .08);
+      border-radius: 15px;
+      background: rgba(237, 244, 223, .78);
+    }
+    .about-stat strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--green);
+      font-family: var(--display);
+      font-size: 24px;
+      letter-spacing: -.05em;
+    }
+    .about-stat span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .schedule { padding: 10px clamp(16px, 4vw, 64px) 80px; }
+    .schedule-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(23, 36, 31, .12);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .84);
+      box-shadow: 0 16px 42px rgba(31, 59, 45, .06);
+    }
+    .schedule table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .schedule th, .schedule td {
+      padding: 14px 17px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .schedule th {
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .schedule td:first-child { font-weight: 800; }
+    .schedule tbody tr:nth-child(even) { background: rgba(237, 244, 223, .55); }
+    .schedule tbody tr:hover { background: rgba(214, 242, 118, .22); }
+    .schedule tbody tr:last-child td { border-bottom: 0; }
+    .schedule-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .partners {
+      display: flex;
+      width: calc(100% - clamp(32px, 8vw, 128px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin: 0 auto 72px;
+      padding: 34px clamp(22px, 4vw, 48px);
+      border: 1px solid rgba(20, 82, 63, .08);
+      border-radius: 22px;
+      background: linear-gradient(120deg, #edf4df, #f5f8ec);
+      box-shadow: 0 18px 48px rgba(31, 59, 45, .06);
+    }
+    .partners h2 { font-size: clamp(28px, 4vw, 42px); }
+    .partners p { max-width: 600px; margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .text-link {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 17px;
+      border-radius: 24px;
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .contact { padding: 0 clamp(16px, 4vw, 64px) 72px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .contact-card {
+      padding: 27px;
+      border: 1px solid rgba(23, 36, 31, .12);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: 0 12px 30px rgba(31, 59, 45, .045);
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+    .contact-card:hover { box-shadow: 0 18px 36px rgba(31, 59, 45, .09); transform: translateY(-3px); }
+    .contact-card h3 {
+      margin: 0 0 12px;
+      font-family: var(--display);
+      font-size: 18px;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+    .contact-card p, .contact-card a {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .contact-card p { margin: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .contact-links a { color: var(--green); font-weight: 800; }
+    .group-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 19px;
+    }
+    .group-heading h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 19px;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+    .group-heading span {
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .event-card {
+      display: block;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(20, 35, 30, .1);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .84);
+      box-shadow: 0 10px 28px rgba(20, 35, 30, .055);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+    }
+    .event-card:hover, .event-card:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      box-shadow: 0 18px 38px rgba(20, 82, 63, .14);
+      transform: translateY(-4px);
+    }
+    .event-image {
+      position: relative;
+      display: block;
+      aspect-ratio: 1.34 / 1;
+      overflow: hidden;
+      background: #d9ded2;
+    }
+    .event-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .event-card:hover .event-image img { transform: scale(1.05); }
+    .event-number {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      padding: 8px 11px;
+      border-radius: 20px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .07em;
+    }
+    .card-body { display: block; padding: 17px 17px 18px; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .card-title {
+      display: block;
+      margin-bottom: 12px;
+      font-family: var(--display);
+      font-size: 19px;
+      letter-spacing: -.05em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+    .card-price {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 7px 11px;
+      border-radius: 18px;
+      background: #edf4df;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .card-price small {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .card-schedule {
+      display: block;
+      min-height: 30px;
+      margin: -3px 0 12px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+    .card-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 11px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .card-action b { color: var(--green); font-size: 17px; }
+
+    .closing {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 70px;
+      padding: 40px clamp(16px, 4vw, 64px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      background: linear-gradient(115deg, #103d30, #1d5b45);
+      box-shadow: 0 22px 54px rgba(20, 82, 63, .16);
+      color: white;
+    }
+    .closing .eyebrow { color: var(--lime); }
+    .closing h2 { max-width: 600px; font-size: clamp(30px, 4vw, 48px); }
+    .closing a {
+      display: inline-flex;
+      align-items: center;
+      gap: 17px;
+      padding: 14px 16px;
+      background: var(--lime);
+      color: var(--ink);
+      border-radius: 24px;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 21px clamp(16px, 4vw, 64px) 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    footer strong { color: var(--ink); }
+
+    dialog {
+      width: min(500px, calc(100% - 30px));
+      max-height: min(90vh, 780px);
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+    }
+    dialog::backdrop { background: rgba(14, 28, 22, .72); backdrop-filter: blur(3px); }
+    .dialog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 15px;
+      padding: 24px 25px 20px;
+      background: var(--green);
+      color: white;
+    }
+    .dialog-top .eyebrow { margin-bottom: 10px; color: var(--lime); }
+    .dialog-top h2 { font-size: clamp(27px, 6vw, 37px); }
+    .close-dialog {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-size: 19px;
+    }
+    .form-content { padding: 22px 25px 25px; }
+    .form-intro {
+      margin-bottom: 19px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: #fffdf7;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+    .submit-registration {
+      width: 100%;
+      margin-top: 19px;
+      padding: 14px;
+      border: 0;
+      background: var(--lime);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .privacy-note { margin: 11px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .success-state { padding: 36px 25px; text-align: center; }
+    .success-mark {
+      display: grid;
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 15px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--green);
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .success-state h3 {
+      margin-bottom: 9px;
+      font-family: var(--display);
+      font-size: 27px;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+    }
+    .success-state p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .topbar { height: auto; min-height: 72px; flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: clamp(8px, 2vw, 18px); }
+      .nav-links a { flex: 0 0 auto; }
+      .nav-cta { display: none; }
+      #about, #sports, #esports, #lineup, #schedule, #partners, #contact { scroll-margin-top: 112px; }
+      .hero { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .hero h1 { font-size: clamp(38px, 6vw, 54px); }
+      .hero-art { min-height: 360px; }
+      .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .event-image { aspect-ratio: 1.6 / 1; }
+      .about { grid-template-columns: 1fr; gap: 18px; }
+      .partners { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .topbar { height: auto; min-height: 66px; flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 10px; overflow-x: auto; }
+      .nav-links a { flex: 0 0 auto; font-size: 9px; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 33px; padding-block: 48px 45px; }
+      .hero h1 { font-size: clamp(38px, 12vw, 58px); }
+      .hero-art { min-height: 310px; }
+      .events { padding: 64px 16px; }
+      .about { width: calc(100% - 32px); gap: 14px; margin-block: 24px 0; padding: 25px 22px; border-radius: 15px; }
+      .about-stats { grid-template-columns: 1fr; gap: 8px; }
+      .schedule { padding: 16px 16px 55px; }
+      .partners { width: calc(100% - 32px); gap: 20px; margin-bottom: 48px; padding: 24px 22px; }
+      .contact { padding: 0 16px 50px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+      .section-note { max-width: 340px; }
+      .event-group + .event-group { margin-top: 55px; }
+      .event-grid { gap: 9px; }
+      .event-image { aspect-ratio: 1.04 / 1; }
+      .card-body { padding: 11px 10px 12px; }
+      .card-title { font-size: 16px; }
+      .card-meta { font-size: 8px; }
+      .card-action { font-size: 8px; }
+      .closing { grid-template-columns: 1fr; gap: 20px; margin-bottom: 45px; padding: 27px 23px; }
+      .closing a { justify-self: start; }
+      footer { flex-direction: column; gap: 8px; }
+      #about, #sports, #esports, #lineup, #schedule, #partners, #contact { scroll-margin-top: 112px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    /* Zephyr-inspired art direction: warm paper, crisp ink, and hard-edged shadows. */
+    :root {
+      color-scheme: light;
+      --paper: #f8f6ed;
+      --ink: #171713;
+      --muted: #68685f;
+      --green: #171713;
+      --lime: #d4ef57;
+      --orange: #ff6b3d;
+      --line: rgba(23, 23, 19, .2);
+      --display: "Space Grotesk", "Arial Black", Arial, sans-serif;
+      --body: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+      --shadow: 5px 5px 0 #171713;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: var(--body); }
+    .wrap { width: min(100%, 1320px); margin-inline: auto; }
+    .topbar { position: relative; height: 82px; background: var(--paper); border-bottom: 2px solid var(--ink); backdrop-filter: none; }
+    .brand { font-size: 19px; letter-spacing: -.07em; }
+    .brand-mark { width: 44px; height: 44px; border-radius: 0; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .brand-mark svg { overflow: visible; }
+    .nav-links { gap: 22px; }
+    .nav-links a { font: 10px "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta { border: 2px solid var(--ink); border-radius: 0; background: var(--lime); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .hero { min-height: 565px; padding-top: 60px; padding-bottom: 60px; }
+    .eyebrow { color: var(--ink); font: 10px "DM Mono", monospace; letter-spacing: .12em; }
+    .eyebrow::before { background: var(--orange); }
+    h1 { font-family: var(--display); font-weight: 700; }
+    h1 span { color: var(--orange); }
+    .hero-copy { color: #55554d; }
+    .primary-link { border: 2px solid var(--ink); border-radius: 0; background: var(--lime); box-shadow: 4px 4px 0 var(--ink); }
+    .hero-art { border: 2px solid var(--ink); border-radius: 0; box-shadow: 6px 6px 0 var(--ink); }
+    .hero-stamp { width: 90px; height: 90px; border: 2px solid var(--ink); border-radius: 0; background: var(--lime); color: var(--ink); font: 10px "DM Mono", monospace; box-shadow: 3px 3px 0 var(--ink); backdrop-filter: none; }
+    .hero-caption span { border: 1px solid white; border-radius: 0; font: 10px "DM Mono", monospace; }
+    .about, .schedule-table-wrap, .contact-card, .partners { border: 2px solid var(--ink); border-radius: 0; background: var(--white, #fffef9); box-shadow: var(--shadow); }
+    .about { width: calc(100% - 72px); }
+    .about-stat { border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); }
+    .about-stat strong { color: var(--ink); }
+    .events { padding-top: 75px; }
+    .section-heading { border-bottom: 2px solid var(--ink); padding-bottom: 21px; margin-bottom: 26px; }
+    .directory-tools { display: grid; grid-template-columns: minmax(220px, 1.5fr) 1fr 1fr auto; align-items: end; gap: 12px; margin: 22px 0 35px; padding: 16px; border: 2px solid var(--ink); background: #fffef9; box-shadow: var(--shadow); }
+    .directory-search { display: flex; min-width: 0; height: 44px; align-items: center; gap: 10px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); }
+    .directory-search span { font-size: 22px; }
+    .directory-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .directory-select { display: grid; gap: 5px; }
+    .directory-select span { font: 9px "DM Mono", monospace; letter-spacing: .08em; }
+    .directory-select select { height: 44px; min-width: 0; padding: 0 9px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 10px "DM Mono", monospace; }
+    .directory-count { align-self: center; padding: 10px 12px; background: var(--ink); color: var(--paper); white-space: nowrap; font: 10px "DM Mono", monospace; }
+    .event-card[hidden], .event-group[hidden] { display: none !important; }
+    .section-note { color: var(--muted); }
+    .group-heading h3 { font: 700 20px var(--display); }
+    .group-heading span { border: 1.5px solid var(--ink); border-radius: 0; background: var(--lime); color: var(--ink); font: 9px "DM Mono", monospace; }
+    .event-card { border: 2px solid var(--ink); border-radius: 0; background: #fffef9; box-shadow: 4px 4px 0 var(--ink); }
+    .event-card:hover, .event-card:focus-visible { outline: none; box-shadow: 7px 7px 0 var(--ink); transform: translate(-2px, -3px); }
+    .event-number { border: 1.5px solid var(--ink); border-radius: 0; background: #fffef9; color: var(--ink); font: 9px "DM Mono", monospace; }
+    .card-meta, .card-schedule { font-family: "DM Mono", monospace; }
+    .card-title { font-family: var(--display); }
+    .card-price { border: 1px solid var(--ink); border-radius: 0; background: var(--lime); color: var(--ink); font-family: "DM Mono", monospace; }
+    .card-action { border-top: 1.5px solid var(--ink); font-family: "DM Mono", monospace; }
+    .card-action b { color: var(--orange); }
+    .schedule th { background: var(--ink); font: 10px "DM Mono", monospace; }
+    .schedule-table-wrap { overflow: hidden; }
+    .schedule tbody tr:nth-child(even) { background: #f0eedf; }
+    .schedule tbody tr:hover { background: rgba(212, 239, 87, .35); }
+    .partners { background: var(--lime); }
+    .text-link { border: 2px solid var(--ink); border-radius: 0; background: var(--ink); font: 10px "DM Mono", monospace; }
+    .contact-card:hover { box-shadow: 7px 7px 0 var(--ink); transform: translate(-2px, -3px); }
+    .closing { border: 2px solid var(--ink); border-radius: 0; background: var(--lime); box-shadow: var(--shadow); color: var(--ink); }
+    .closing .eyebrow { color: var(--ink); }
+    .closing a { border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: white; font: 10px "DM Mono", monospace; }
+    footer { border-top: 2px solid var(--ink); color: var(--muted); font-family: "DM Mono", monospace; }
+    footer strong { color: var(--ink); }
+    dialog { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+    dialog::backdrop { background: rgba(23, 23, 19, .7); backdrop-filter: none; }
+    .dialog-top { border-bottom: 2px solid var(--ink); background: var(--lime); color: var(--ink); }
+    .dialog-top .eyebrow { color: var(--ink); }
+    .close-dialog { border: 2px solid var(--ink); border-radius: 0; color: var(--ink); }
+    .field input:focus, .field select:focus { outline: 2px solid var(--orange); }
+    .submit-registration { border: 2px solid var(--ink); background: var(--lime); font-family: "DM Mono", monospace; }
+    .success-mark { border: 2px solid var(--ink); border-radius: 0; background: var(--lime); color: var(--ink); }
+    @media (max-width: 900px) {
+      .topbar { min-height: 72px; }
+      .nav-links { gap: clamp(8px, 2vw, 18px); }
+      .directory-tools { grid-template-columns: 1fr 1fr; }
+      .directory-search { grid-column: 1 / -1; }
+    }
+    @media (max-width: 620px) {
+      .topbar { min-height: 66px; }
+      .hero { padding-block: 48px 45px; }
+      .about { width: calc(100% - 32px); }
+      .directory-tools { grid-template-columns: 1fr 1fr; padding: 12px; }
+      .directory-count { grid-column: 1 / -1; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="Campus Clash home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <rect x="1.5" y="1.5" width="45" height="45" fill="#d4ef57" stroke="#171713" stroke-width="3"/>
+          <path d="M12 13h24L18 35h18" fill="none" stroke="#171713" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M10 40h9" stroke="#ff6b3d" stroke-width="3"/>
+        </svg>
+      </span>
+      CAMPUS CLASH
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#lineup">Events</a>
+      <a href="#sports">Sports</a>
+      <a href="#esports">Esports</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#partners">Partners</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#lineup">Find your game ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">Campus games · event season</p>
+        <h1>Play it like<br><span>you mean it.</span></h1>
+        <p class="hero-copy">Good games. Great people. One big campus showdown. Pick your sport, rally your crew, and get on the roster.</p>
+        <a class="primary-link" href="#lineup">Explore the games <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Football match in a stadium">
+        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Football players competing on a green pitch">
+        <span class="hero-stamp">SHOW UP<br>AND PLAY<br>NOW</span>
+        <div class="hero-caption">
+          <strong>All heart.<br>All game.</strong>
+          <span>01 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-heading">
+      <div>
+        <p class="eyebrow">About Campus Clash</p>
+        <h2 id="about-heading">Where innovation meets the game.</h2>
+      </div>
+      <p class="about-copy">Campus Clash brings campus sports and esports together in one easy-to-explore event hub. Find entry fees, check the latest schedule, and tap an event photo to start a registration.</p>
+      <div class="about-stats" aria-label="Campus Clash overview">
+        <div class="about-stat"><strong>08</strong><span>Events in this lineup</span></div>
+        <div class="about-stat"><strong>02</strong><span>Ways to compete</span></div>
+        <div class="about-stat"><strong>Photo</strong><span>Start registration from event cards</span></div>
+      </div>
+    </section>
+
+    <section class="events wrap" id="lineup">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your next big play</p>
+          <h2>Pick your<br>kind of game.</h2>
+        </div>
+        <p class="section-note">Tap any photo to start registration. Dates, times, and venues shown are samples.</p>
+      </div>
+      <div class="directory-tools" aria-label="Search and filter events">
+        <label class="directory-search"><span aria-hidden="true">⌕</span><input id="event-search" type="search" placeholder="Search events, chapters, or keywords…" aria-label="Search events"></label>
+        <label class="directory-select"><span>CATEGORY</span><select id="event-category" aria-label="Filter by category"><option value="all">ALL CATEGORIES</option><option value="sports">SPORTS</option><option value="esports">ESPORTS</option></select></label>
+        <label class="directory-select"><span>FEE TYPE</span><select id="event-fee" aria-label="Filter by fee"><option value="all">ALL FEES</option><option value="free">FREE EVENTS</option><option value="paid">PAID EVENTS</option></select></label>
+        <output id="event-count" class="directory-count" aria-live="polite">08 OF 08 EVENTS</output>
+      </div>
+
+      <section class="event-group" id="sports" aria-labelledby="sports-heading">
+        <div class="group-heading">
+          <h3 id="sports-heading">01 / On the field</h3><span>Sports</span>
+        </div>
+        <div class="event-grid">
+          <button class="event-card" type="button" data-event="Rink Football" data-category="Sports" data-format="Offline · Sports event" data-date="Saturday, January 16, 2027" data-time="9:00 AM–11:00 AM" data-venue="Campus sports ground" data-fee="₹450">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Football players on the pitch" loading="lazy">
+              <span class="event-number">SP / 01</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Rink Football</span>
+              <span class="card-price">₹450 <small>entry</small></span>
+              <span class="card-schedule">Sample: 9:00–11:00 AM · Campus sports ground</span>
+              <span class="card-action"><span>Register your squad</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Neon Cricket" data-category="Sports" data-format="Offline · Sports event" data-date="Saturday, January 16, 2027" data-time="11:30 AM–1:30 PM" data-venue="Campus sports ground" data-fee="₹250">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cricket batter playing a shot" loading="lazy">
+              <span class="event-number">SP / 02</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Neon Cricket</span>
+              <span class="card-price">₹250 <small>entry</small></span>
+              <span class="card-schedule">Sample: 11:30 AM–1:30 PM · Campus sports ground</span>
+              <span class="card-action"><span>Register your squad</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Tug of War" data-category="Sports" data-format="Offline · 5+1 or 7+1 team" data-date="Saturday, January 16, 2027" data-time="2:30 PM–4:00 PM" data-venue="Campus sports ground" data-fee="₹300 (5+1) / ₹400 (7+1)">
+            <span class="event-image">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Tug-of-War_-_geograph.org.uk_-_1071355.jpg" alt="Teams competing in a tug-of-war" loading="lazy">
+              <span class="event-number">SP / 03</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Tug of War</span>
+              <span class="card-price">₹300 (5+1) / ₹400 (7+1)</span>
+              <span class="card-schedule">Sample: 2:30–4:00 PM · Campus sports ground</span>
+              <span class="card-action"><span>Save your spot</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Box Cricket" data-category="Sports" data-format="Offline · Sports event" data-date="Saturday, January 16, 2027" data-time="4:30 PM–6:30 PM" data-venue="Campus sports ground" data-fee="₹400">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cricket batter playing a shot" loading="lazy">
+              <span class="event-number">SP / 04</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Box Cricket</span>
+              <span class="card-price">₹400 <small>entry</small></span>
+              <span class="card-schedule">Sample: 4:30–6:30 PM · Campus sports ground</span>
+              <span class="card-action"><span>Register your squad</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="event-group" id="esports" aria-labelledby="esports-heading">
+        <div class="group-heading">
+          <h3 id="esports-heading">02 / At the setup</h3><span>Esports</span>
+        </div>
+        <div class="event-grid">
+          <button class="event-card" type="button" data-event="Valorant" data-category="Esports" data-format="Online · Esports event" data-date="Sunday, January 17, 2027" data-time="9:00 AM–12:00 PM" data-venue="Esports lab" data-fee="₹400">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Esports tournament with players at computers" loading="lazy">
+              <span class="event-number">ES / 01</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">Valorant</span>
+              <span class="card-price">₹400 <small>entry</small></span>
+              <span class="card-schedule">Sample: 9:00 AM–12:00 PM · Esports lab</span>
+              <span class="card-action"><span>Lock in your team</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="eFootball (Mobile)" data-category="Esports" data-format="Online · Esports event" data-date="Sunday, January 17, 2027" data-time="12:30 PM–2:00 PM" data-venue="Esports lab" data-fee="₹60">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Gaming controller ready for a match" loading="lazy">
+              <span class="event-number">ES / 02</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">eFootball (Mobile)</span>
+              <span class="card-price">₹60 <small>entry</small></span>
+              <span class="card-schedule">Sample: 12:30–2:00 PM · Esports lab</span>
+              <span class="card-action"><span>Claim your slot</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="BGMI (Classic)" data-category="Esports" data-format="Online · 4-player squad" data-date="Sunday, January 17, 2027" data-time="2:30 PM–5:00 PM" data-venue="Esports lab" data-fee="₹200">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Gaming setup with a colorful screen" loading="lazy">
+              <span class="event-number">ES / 03</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">BGMI (Classic)</span>
+              <span class="card-price">₹200 <small>entry</small></span>
+              <span class="card-schedule">Sample: 2:30–5:00 PM · Esports lab</span>
+              <span class="card-action"><span>Lock in your team</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Rocket League" data-category="Esports" data-format="Online · Esports event" data-date="Sunday, January 17, 2027" data-time="5:30 PM–7:00 PM" data-venue="Esports lab" data-fee="₹100">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Game controller and neon gaming lights" loading="lazy">
+              <span class="event-number">ES / 04</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">Rocket League</span>
+              <span class="card-price">₹100 <small>entry</small></span>
+              <span class="card-schedule">Sample: 5:30–7:00 PM · Esports lab</span>
+              <span class="card-action"><span>Lock in your team</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section class="schedule wrap" id="schedule" aria-labelledby="schedule-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Sample schedule · January 2027</p>
+          <h2 id="schedule-heading">Event schedule</h2>
+        </div>
+        <p class="section-note">Illustrative dates, times, and venues. Confirm details with organizers before publishing.</p>
+      </div>
+      <div class="schedule-table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Event</th><th scope="col">Category</th><th scope="col">Entry fee</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Venue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rink Football</td><td>Sports</td><td>₹450</td><td>Sat, Jan 16, 2027</td><td>9:00–11:00 AM</td><td>Campus sports ground</td></tr>
+            <tr><td>Neon Cricket</td><td>Sports</td><td>₹250</td><td>Sat, Jan 16, 2027</td><td>11:30 AM–1:30 PM</td><td>Campus sports ground</td></tr>
+            <tr><td>Tug of War</td><td>Sports</td><td>₹300 (5+1) / ₹400 (7+1)</td><td>Sat, Jan 16, 2027</td><td>2:30–4:00 PM</td><td>Campus sports ground</td></tr>
+            <tr><td>Box Cricket</td><td>Sports</td><td>₹400</td><td>Sat, Jan 16, 2027</td><td>4:30–6:30 PM</td><td>Campus sports ground</td></tr>
+            <tr><td>Valorant</td><td>Esports</td><td>₹400</td><td>Sun, Jan 17, 2027</td><td>9:00 AM–12:00 PM</td><td>Esports lab</td></tr>
+            <tr><td>eFootball (Mobile)</td><td>Esports</td><td>₹60</td><td>Sun, Jan 17, 2027</td><td>12:30–2:00 PM</td><td>Esports lab</td></tr>
+            <tr><td>BGMI (Classic)</td><td>Esports</td><td>₹200</td><td>Sun, Jan 17, 2027</td><td>2:30–5:00 PM</td><td>Esports lab</td></tr>
+            <tr><td>Rocket League</td><td>Esports</td><td>₹100</td><td>Sun, Jan 17, 2027</td><td>5:30–7:00 PM</td><td>Esports lab</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="schedule-note">This is a generated sample schedule using the requested two-day January 2027 window and a sample campus sports ground / esports lab venue. Replace it with confirmed event details before sharing.</p>
+    </section>
+
+    <section class="partners wrap" id="partners" aria-labelledby="partners-heading">
+      <div>
+        <p class="eyebrow">Our community</p>
+        <h2 id="partners-heading">Made bigger with partners.</h2>
+        <p>We welcome campus groups and local partners to support the games, cheer on the players, and make the event memorable.</p>
+      </div>
+      <a class="text-link" href="#contact">Get in touch ↗</a>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Need a hand?</p>
+          <h2 id="contact-heading">Contact & venue</h2>
+        </div>
+        <p class="section-note">Venue and organizer contact details will be shared here when confirmed.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>Sample venue</h3>
+          <p>Campus sports ground and esports lab.<br>Illustrative only; confirm before publishing.</p>
+        </article>
+        <article class="contact-card">
+          <h3>Event updates</h3>
+          <p>Use the schedule above as a sample. Confirm dates, times, and venue with organizers before publishing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing wrap">
+      <div>
+        <p class="eyebrow">Your people. Your play.</p>
+        <h2>Make some noise.<br>Make it a day.</h2>
+      </div>
+      <a href="#lineup">Choose your event <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><strong>CAMPUS CLASH</strong> — Campus games, big energy.</span>
+    <span>Sample dates, times, and venue · Registration is a demo.</span>
+    <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tug-of-War_-_geograph.org.uk_-_1071355.jpg">Gerald England</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+  </footer>
+
+  <dialog id="registration-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <div>
+        <p class="eyebrow" id="dialog-category">Registration</p>
+        <h2 id="dialog-title">Choose your game</h2>
+      </div>
+      <button class="close-dialog" type="button" aria-label="Close registration">×</button>
+    </div>
+    <form class="form-content" id="registration-form">
+      <p class="form-intro" id="dialog-details"></p>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="player-name">Your name</label>
+          <input id="player-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="player-email">Email</label>
+          <input id="player-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="player-phone">Phone</label>
+          <input id="player-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field full">
+          <label for="player-college">College / organization</label>
+          <input id="player-college" name="college" autocomplete="organization" required>
+        </div>
+        <div class="field full">
+          <label for="team-name">Team / squad name (optional)</label>
+          <input id="team-name" name="teamName" autocomplete="organization">
+        </div>
+      </div>
+      <button class="submit-registration" type="submit">Join the roster ↗</button>
+      <p class="privacy-note">Demo only: this form does not send or store your information. Connect a registration service to accept real entries.</p>
+    </form>
+    <div class="success-state" id="registration-success" hidden aria-live="polite">
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <h3>You're on the roster!</h3>
+      <p id="success-copy"></p>
+    </div>
+  </dialog>
+
+  <script>
+    const eventSearch = document.querySelector("#event-search");
+    const eventCategory = document.querySelector("#event-category");
+    const eventFee = document.querySelector("#event-fee");
+    const eventCount = document.querySelector("#event-count");
+    const eventCards = [...document.querySelectorAll(".event-card")];
+
+    function filterEvents() {
+      const query = eventSearch.value.trim().toLowerCase();
+      const category = eventCategory.value;
+      const fee = eventFee.value;
+      let visible = 0;
+
+      eventCards.forEach((card) => {
+        const matchesQuery = !query || card.textContent.toLowerCase().includes(query) || card.dataset.event.toLowerCase().includes(query);
+        const matchesCategory = category === "all" || card.dataset.category.toLowerCase() === category;
+        const isFree = /^free/i.test(card.dataset.fee.trim());
+        const matchesFee = fee === "all" || (fee === "free" ? isFree : !isFree);
+        card.hidden = !(matchesQuery && matchesCategory && matchesFee);
+        if (!card.hidden) visible += 1;
+      });
+
+      document.querySelectorAll(".event-group").forEach((group) => {
+        group.hidden = !group.querySelector(".event-card:not([hidden])");
+      });
+      eventCount.textContent = `${String(visible).padStart(2, "0")} OF ${String(eventCards.length).padStart(2, "0")} EVENTS`;
+    }
+
+    eventSearch.addEventListener("input", filterEvents);
+    eventCategory.addEventListener("change", filterEvents);
+    eventFee.addEventListener("change", filterEvents);
+
+    const dialog = document.querySelector("#registration-dialog");
+    const registrationForm = document.querySelector("#registration-form");
+    const successState = document.querySelector("#registration-success");
+    const dialogTitle = document.querySelector("#dialog-title");
+    const dialogCategory = document.querySelector("#dialog-category");
+    const dialogDetails = document.querySelector("#dialog-details");
+    const successCopy = document.querySelector("#success-copy");
+    let selectedEvent = "";
+
+    document.querySelectorAll(".event-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        selectedEvent = card.dataset.event;
+        dialogTitle.textContent = selectedEvent;
+        dialogCategory.textContent = card.dataset.category + " registration";
+        dialogDetails.textContent = "Sample schedule: " + card.dataset.format + " · " + card.dataset.date + " · " + card.dataset.time + " · " + card.dataset.venue + " · Entry fee: " + card.dataset.fee + ". Tell us who's playing.";
+        registrationForm.hidden = false;
+        successState.hidden = true;
+        registrationForm.reset();
+        dialog.showModal();
+      });
+    });
+
+    document.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    registrationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!registrationForm.reportValidity()) return;
+      const name = new FormData(registrationForm).get("name").toString().trim();
+      registrationForm.hidden = true;
+      successState.hidden = false;
+      successCopy.textContent = "Thanks, " + name + "! Your " + selectedEvent + " registration is ready for the event team. This demo has not sent your details.";
+    });
+  </script>
+</body>
+</html>
+
