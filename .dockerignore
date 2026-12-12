@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+vendor
+tests
+work
+storage/logs/*
+public/uploads/*
+*.log

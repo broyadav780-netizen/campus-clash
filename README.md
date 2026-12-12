@@ -1,70 +1,37 @@
 # Campus Clash
 
-[![Deploy to GitHub Pages](https://github.com/broyadav780-netizen/campus-clash/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/broyadav780-netizen/campus-clash/actions/workflows/deploy-pages.yml)
-[![Live site](https://img.shields.io/badge/site-live-d4ef57?labelColor=171713)](https://broyadav780-netizen.github.io/campus-clash/)
+Campus Clash is a responsive college sports and esports tournament platform. The PHP application in this repository is the active implementation target; the root `index.html` and `assets/` files preserve the earlier static concept while the PHP platform is built out.
 
-A responsive event hub for campus sports and esports. Browse the lineup, search events, filter by category or fee, and open an event to view its sample registration flow.
+## Technology
 
-## Preview
+- PHP 8.3+ with Composer and PDO
+- MySQL 8+ with InnoDB, foreign keys, indexes, and migrations
+- Bootstrap 5, Bootstrap Icons, vanilla JavaScript, and Chart.js
 
-**Live site:** [broyadav780-netizen.github.io/campus-clash](https://broyadav780-netizen.github.io/campus-clash/)
+## Run the PHP application
 
-## Features
-
-- Responsive landing page and event directory
-- Search plus category and fee filters
-- Sports and esports event groups
-- Accessible event cards and registration dialog
-- Custom SVG brand mark and favicon
-- Automatic GitHub Pages deployment from `main`
-
-## Tech
-
-This is a dependency-free static site built with HTML, CSS, and vanilla JavaScript. It has no package installation or build step. Google Fonts and event photography load from external services.
-
-## Run locally
-
-You can open `index.html` directly, or serve the folder over HTTP:
+1. Install PHP 8.3+ with `pdo_mysql`, `mbstring`, `fileinfo`, `openssl`, and `json` extensions, Composer, and MySQL 8+.
+2. Install dependencies with `composer install`.
+3. Create the database from `database/schema.sql`, then load reference data with `database/seed.sql`.
+4. Copy `.env.example` to `.env`, set a random `APP_KEY`, and configure the restricted MySQL user. Leave `MAIL_ENABLED=false` until SMTP is configured.
+5. Set Apache's document root to the `public/` directory and enable rewrite rules, or use PHP's development server for local work:
 
 ```sh
-python -m http.server 8000
+php -S 127.0.0.1:8000 -t public
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Open `http://127.0.0.1:8000`. The PHP web root is `public/`; `app/`, `config/`, `database/`, `resources/`, and `storage/` must not be directly web-accessible.
 
-## Project structure
+## Current repository state
 
-```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.yml
-│   │   └── feature_request.yml
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── workflows/
-│       └── deploy-pages.yml
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   └── js/
-│       └── main.js
-├── .editorconfig
-├── .gitignore
-├── .nojekyll
-├── CONTRIBUTING.md
-├── favicon.svg
-├── index.html
-└── README.md
-```
+The current main branch's original landing page is static HTML. The PHP/MySQL implementation lives under `app/`, `config/`, `database/`, `public/`, `resources/`, and `routes/`. The PHP app uses actual database records where available and empty states otherwise. Development seed data includes roles, sports, esports, and settings only; no fake tournaments or scores are included.
 
-## Content and registration
+The implementation is being completed in phases. Authentication and public data access are the first functional slice; the student, organizer, referee, and admin pages must not be mistaken for complete features until their backend workflows and authorization checks are implemented and tested. See `DEPLOYMENT.md` for configuration and hosting preparation.
 
-The current event lineup, schedule, fees, dates, and venues are sample content. The registration dialog is a front-end demonstration: it does not send or store form submissions. Confirm event details and connect a registration service before accepting real registrations.
+## Test status
+
+The test runner in `tests/` needs to use a disposable test database. Do not run destructive integration tests against the configured production database. PHP/MySQL execution must be verified in an environment with PHP 8.3+, PDO MySQL, and MySQL 8+.
 
 ## Deployment
 
-Changes pushed to `main` trigger the [GitHub Pages workflow](.github/workflows/deploy-pages.yml). GitHub Pages is configured to publish through GitHub Actions. The deployment workflow packages the repository root and deploys it without a build step.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and pull request guidance. Please use the repository's issue templates to report bugs or propose improvements.
+GitHub Pages can serve only the static reference site; it cannot run this PHP application or MySQL. Deploy the PHP app on Apache-compatible PHP/MySQL hosting with HTTPS, with `public/` as document root. Do not call deployment complete until the live URL is opened and the major flows are verified.
