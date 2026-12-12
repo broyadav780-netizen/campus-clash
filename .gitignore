@@ -1,0 +1,10 @@
+.env
+/vendor/
+/storage/logs/*
+/storage/certificates/*
+!/storage/logs/.gitkeep
+!/storage/certificates/.gitkeep
+/public/uploads/*
+!/public/uploads/.gitkeep
+.phpunit.cache
+
