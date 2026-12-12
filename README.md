@@ -55,7 +55,6 @@ php tests/run.php
 ```
 
 The test runner validates HTML escaping, CSRF generation, password validation, the 40-table schema and seed counts.
-
 ## Project structure
 
 ```text
@@ -72,4 +71,3 @@ tests/            Automated local checks
 ## Production
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting, Apache, HTTPS, database, SMTP and backup instructions. A public URL cannot be claimed without domain and hosting credentials.
-

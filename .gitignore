@@ -7,4 +7,6 @@
 /public/uploads/*
 !/public/uploads/.gitkeep
 .phpunit.cache
-
+.DS_Store
+Thumbs.db
+*.log

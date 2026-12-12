@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta name="description" content="Find your game at Campus Clash, the campus sports and esports showdown.">
+  <title>Campus Clash — Campus Games, Big Energy</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="Campus Clash home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <rect x="1.5" y="1.5" width="45" height="45" fill="#d4ef57" stroke="#171713" stroke-width="3"/>
+          <path d="M12 13h24L18 35h18" fill="none" stroke="#171713" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M10 40h9" stroke="#ff6b3d" stroke-width="3"/>
+        </svg>
+      </span>
+      CAMPUS CLASH
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#lineup">Events</a>
+      <a href="#sports">Sports</a>
+      <a href="#esports">Esports</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#partners">Partners</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#lineup">Find your game ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">Campus games · event season</p>
+        <h1>Play it like<br><span>you mean it.</span></h1>
+        <p class="hero-copy">Good games. Great people. One big campus showdown. Pick your sport, rally your crew, and get on the roster.</p>
+        <a class="primary-link" href="#lineup">Explore the games <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Football match in a stadium">
+        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Football players competing on a green pitch">
+        <span class="hero-stamp">SHOW UP<br>AND PLAY<br>NOW</span>
+        <div class="hero-caption">
+          <strong>All heart.<br>All game.</strong>
+          <span>01 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-heading">
+      <div>
+        <p class="eyebrow">About Campus Clash</p>
+        <h2 id="about-heading">Where innovation meets the game.</h2>
+      </div>
+      <p class="about-copy">Campus Clash brings campus sports and esports together in one easy-to-explore event hub. Find entry fees, check the latest schedule, and tap an event photo to start a registration.</p>
+      <div class="about-stats" aria-label="Campus Clash overview">
+        <div class="about-stat"><strong>08</strong><span>Events in this lineup</span></div>
+        <div class="about-stat"><strong>02</strong><span>Ways to compete</span></div>
+        <div class="about-stat"><strong>Photo</strong><span>Start registration from event cards</span></div>
+      </div>
+    </section>
+
+    <section class="events wrap" id="lineup">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your next big play</p>
+          <h2>Pick your<br>kind of game.</h2>
+        </div>
+        <p class="section-note">Tap any photo to start registration. Dates, times, and venues shown are samples.</p>
+      </div>
+      <div class="directory-tools" aria-label="Search and filter events">
+        <label class="directory-search"><span aria-hidden="true">⌕</span><input id="event-search" type="search" placeholder="Search events, chapters, or keywords…" aria-label="Search events"></label>
+        <label class="directory-select"><span>CATEGORY</span><select id="event-category" aria-label="Filter by category"><option value="all">ALL CATEGORIES</option><option value="sports">SPORTS</option><option value="esports">ESPORTS</option></select></label>
+        <label class="directory-select"><span>FEE TYPE</span><select id="event-fee" aria-label="Filter by fee"><option value="all">ALL FEES</option><option value="free">FREE EVENTS</option><option value="paid">PAID EVENTS</option></select></label>
+        <output id="event-count" class="directory-count" aria-live="polite">08 OF 08 EVENTS</output>
+      </div>
+
+      <section class="event-group" id="sports" aria-labelledby="sports-heading">
+        <div class="group-heading">
+          <h3 id="sports-heading">01 / On the field</h3><span>Sports</span>
+        </div>
+        <div class="event-grid">
+          <button class="event-card" type="button" data-event="Rink Football" data-category="Sports" data-format="Offline · Sports event" data-date="Saturday, January 16, 2027" data-time="9:00 AM–11:00 AM" data-venue="Campus sports ground" data-fee="₹450">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Football players on the pitch" loading="lazy">
+              <span class="event-number">SP / 01</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Rink Football</span>
+              <span class="card-price">₹450 <small>entry</small></span>
+              <span class="card-schedule">Sample: 9:00–11:00 AM · Campus sports ground</span>
+              <span class="card-action"><span>Register your squad</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Neon Cricket" data-category="Sports" data-format="Offline · Sports event" data-date="Saturday, January 16, 2027" data-time="11:30 AM–1:30 PM" data-venue="Campus sports ground" data-fee="₹250">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cricket batter playing a shot" loading="lazy">
+              <span class="event-number">SP / 02</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Neon Cricket</span>
+              <span class="card-price">₹250 <small>entry</small></span>
+              <span class="card-schedule">Sample: 11:30 AM–1:30 PM · Campus sports ground</span>
+              <span class="card-action"><span>Register your squad</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Tug of War" data-category="Sports" data-format="Offline · 5+1 or 7+1 team" data-date="Saturday, January 16, 2027" data-time="2:30 PM–4:00 PM" data-venue="Campus sports ground" data-fee="₹300 (5+1) / ₹400 (7+1)">
+            <span class="event-image">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Tug-of-War_-_geograph.org.uk_-_1071355.jpg" alt="Teams competing in a tug-of-war" loading="lazy">
+              <span class="event-number">SP / 03</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Tug of War</span>
+              <span class="card-price">₹300 (5+1) / ₹400 (7+1)</span>
+              <span class="card-schedule">Sample: 2:30–4:00 PM · Campus sports ground</span>
+              <span class="card-action"><span>Save your spot</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Box Cricket" data-category="Sports" data-format="Offline · Sports event" data-date="Saturday, January 16, 2027" data-time="4:30 PM–6:30 PM" data-venue="Campus sports ground" data-fee="₹400">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Cricket batter playing a shot" loading="lazy">
+              <span class="event-number">SP / 04</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Sports · Offline</span><span>Sat · Jan 16</span></span>
+              <span class="card-title">Box Cricket</span>
+              <span class="card-price">₹400 <small>entry</small></span>
+              <span class="card-schedule">Sample: 4:30–6:30 PM · Campus sports ground</span>
+              <span class="card-action"><span>Register your squad</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="event-group" id="esports" aria-labelledby="esports-heading">
+        <div class="group-heading">
+          <h3 id="esports-heading">02 / At the setup</h3><span>Esports</span>
+        </div>
+        <div class="event-grid">
+          <button class="event-card" type="button" data-event="Valorant" data-category="Esports" data-format="Online · Esports event" data-date="Sunday, January 17, 2027" data-time="9:00 AM–12:00 PM" data-venue="Esports lab" data-fee="₹400">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Esports tournament with players at computers" loading="lazy">
+              <span class="event-number">ES / 01</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">Valorant</span>
+              <span class="card-price">₹400 <small>entry</small></span>
+              <span class="card-schedule">Sample: 9:00 AM–12:00 PM · Esports lab</span>
+              <span class="card-action"><span>Lock in your team</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="eFootball (Mobile)" data-category="Esports" data-format="Online · Esports event" data-date="Sunday, January 17, 2027" data-time="12:30 PM–2:00 PM" data-venue="Esports lab" data-fee="₹60">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Gaming controller ready for a match" loading="lazy">
+              <span class="event-number">ES / 02</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">eFootball (Mobile)</span>
+              <span class="card-price">₹60 <small>entry</small></span>
+              <span class="card-schedule">Sample: 12:30–2:00 PM · Esports lab</span>
+              <span class="card-action"><span>Claim your slot</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="BGMI (Classic)" data-category="Esports" data-format="Online · 4-player squad" data-date="Sunday, January 17, 2027" data-time="2:30 PM–5:00 PM" data-venue="Esports lab" data-fee="₹200">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Gaming setup with a colorful screen" loading="lazy">
+              <span class="event-number">ES / 03</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">BGMI (Classic)</span>
+              <span class="card-price">₹200 <small>entry</small></span>
+              <span class="card-schedule">Sample: 2:30–5:00 PM · Esports lab</span>
+              <span class="card-action"><span>Lock in your team</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+          <button class="event-card" type="button" data-event="Rocket League" data-category="Esports" data-format="Online · Esports event" data-date="Sunday, January 17, 2027" data-time="5:30 PM–7:00 PM" data-venue="Esports lab" data-fee="₹100">
+            <span class="event-image">
+              <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Game controller and neon gaming lights" loading="lazy">
+              <span class="event-number">ES / 04</span>
+            </span>
+            <span class="card-body">
+              <span class="card-meta"><span>Esports · Online</span><span>Sun · Jan 17</span></span>
+              <span class="card-title">Rocket League</span>
+              <span class="card-price">₹100 <small>entry</small></span>
+              <span class="card-schedule">Sample: 5:30–7:00 PM · Esports lab</span>
+              <span class="card-action"><span>Lock in your team</span><b aria-hidden="true">↗</b></span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section class="schedule wrap" id="schedule" aria-labelledby="schedule-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Sample schedule · January 2027</p>
+          <h2 id="schedule-heading">Event schedule</h2>
+        </div>
+        <p class="section-note">Illustrative dates, times, and venues. Confirm details with organizers before publishing.</p>
+      </div>
+      <div class="schedule-table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Event</th><th scope="col">Category</th><th scope="col">Entry fee</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Venue</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rink Football</td><td>Sports</td><td>₹450</td><td>Sat, Jan 16, 2027</td><td>9:00–11:00 AM</td><td>Campus sports ground</td></tr>
+            <tr><td>Neon Cricket</td><td>Sports</td><td>₹250</td><td>Sat, Jan 16, 2027</td><td>11:30 AM–1:30 PM</td><td>Campus sports ground</td></tr>
+            <tr><td>Tug of War</td><td>Sports</td><td>₹300 (5+1) / ₹400 (7+1)</td><td>Sat, Jan 16, 2027</td><td>2:30–4:00 PM</td><td>Campus sports ground</td></tr>
+            <tr><td>Box Cricket</td><td>Sports</td><td>₹400</td><td>Sat, Jan 16, 2027</td><td>4:30–6:30 PM</td><td>Campus sports ground</td></tr>
+            <tr><td>Valorant</td><td>Esports</td><td>₹400</td><td>Sun, Jan 17, 2027</td><td>9:00 AM–12:00 PM</td><td>Esports lab</td></tr>
+            <tr><td>eFootball (Mobile)</td><td>Esports</td><td>₹60</td><td>Sun, Jan 17, 2027</td><td>12:30–2:00 PM</td><td>Esports lab</td></tr>
+            <tr><td>BGMI (Classic)</td><td>Esports</td><td>₹200</td><td>Sun, Jan 17, 2027</td><td>2:30–5:00 PM</td><td>Esports lab</td></tr>
+            <tr><td>Rocket League</td><td>Esports</td><td>₹100</td><td>Sun, Jan 17, 2027</td><td>5:30–7:00 PM</td><td>Esports lab</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="schedule-note">This is a generated sample schedule using the requested two-day January 2027 window and a sample campus sports ground / esports lab venue. Replace it with confirmed event details before sharing.</p>
+    </section>
+
+    <section class="partners wrap" id="partners" aria-labelledby="partners-heading">
+      <div>
+        <p class="eyebrow">Our community</p>
+        <h2 id="partners-heading">Made bigger with partners.</h2>
+        <p>We welcome campus groups and local partners to support the games, cheer on the players, and make the event memorable.</p>
+      </div>
+      <a class="text-link" href="#contact">Get in touch ↗</a>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Need a hand?</p>
+          <h2 id="contact-heading">Contact & venue</h2>
+        </div>
+        <p class="section-note">Venue and organizer contact details will be shared here when confirmed.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>Sample venue</h3>
+          <p>Campus sports ground and esports lab.<br>Illustrative only; confirm before publishing.</p>
+        </article>
+        <article class="contact-card">
+          <h3>Event updates</h3>
+          <p>Use the schedule above as a sample. Confirm dates, times, and venue with organizers before publishing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing wrap">
+      <div>
+        <p class="eyebrow">Your people. Your play.</p>
+        <h2>Make some noise.<br>Make it a day.</h2>
+      </div>
+      <a href="#lineup">Choose your event <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><strong>CAMPUS CLASH</strong> — Campus games, big energy.</span>
+    <span>Sample dates, times, and venue · Registration is a demo.</span>
+    <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tug-of-War_-_geograph.org.uk_-_1071355.jpg">Gerald England</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+  </footer>
+
+  <dialog id="registration-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <div>
+        <p class="eyebrow" id="dialog-category">Registration</p>
+        <h2 id="dialog-title">Choose your game</h2>
+      </div>
+      <button class="close-dialog" type="button" aria-label="Close registration">×</button>
+    </div>
+    <form class="form-content" id="registration-form">
+      <p class="form-intro" id="dialog-details"></p>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="player-name">Your name</label>
+          <input id="player-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="player-email">Email</label>
+          <input id="player-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="player-phone">Phone</label>
+          <input id="player-phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field full">
+          <label for="player-college">College / organization</label>
+          <input id="player-college" name="college" autocomplete="organization" required>
+        </div>
+        <div class="field full">
+          <label for="team-name">Team / squad name (optional)</label>
+          <input id="team-name" name="teamName" autocomplete="organization">
+        </div>
+      </div>
+      <button class="submit-registration" type="submit">Join the roster ↗</button>
+      <p class="privacy-note">Demo only: this form does not send or store your information. Connect a registration service to accept real entries.</p>
+    </form>
+    <div class="success-state" id="registration-success" hidden aria-live="polite">
+      <span class="success-mark" aria-hidden="true">✓</span>
+      <h3>You're on the roster!</h3>
+      <p id="success-copy"></p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+
+</body>
+</html>
+

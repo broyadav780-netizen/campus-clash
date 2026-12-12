@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a problem with the Campus Clash site
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping improve Campus Clash. Please do not include private or sensitive information."
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      description: Describe the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the steps needed to reproduce the issue.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "For example, Edge on Windows 11"
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot or additional context
+      description: Add a screenshot if it helps explain the issue.
+    validations:
+      required: false
