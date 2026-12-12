@@ -1,73 +1,70 @@
 # Campus Clash
 
-Campus Clash is a PHP/MySQL sports and esports tournament platform for Indian colleges.
+[![Deploy to GitHub Pages](https://github.com/broyadav780-netizen/campus-clash/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/broyadav780-netizen/campus-clash/actions/workflows/deploy-pages.yml)
+[![Live site](https://img.shields.io/badge/site-live-d4ef57?labelColor=171713)](https://broyadav780-netizen.github.io/campus-clash/)
 
-## Included
+A responsive event hub for campus sports and esports. Browse the lineup, search events, filter by category or fee, and open an event to view its sample registration flow.
 
-- Responsive dark sports-tech public website
-- PDO/MySQL database access with prepared statements
-- Student, organizer, referee and admin role routing
-- Registration, login, logout, email verification and password reset
-- CSRF protection, secure session cookies and login throttling
-- Tournament creation and server-side directory filtering
-- Team creation, invitations and acceptance/rejection
-- Single-elimination, double-elimination, round-robin, league and group-knockout fixture generation
-- Transactional match result submission with match event history and standings updates
-- AJAX live-match API
-- 40-table normalized MySQL schema and seed data
-- SMTP-ready PHPMailer integration
-- Automated local checks
+## Preview
 
-## Local setup
+**Live site:** [broyadav780-netizen.github.io/campus-clash](https://broyadav780-netizen.github.io/campus-clash/)
 
-Requirements:
+## Features
 
-- PHP 8.3+
-- MySQL 8+ (MariaDB 10.11+ is compatible for local testing)
-- Apache with `mod_rewrite`, or PHP's built-in server
+- Responsive landing page and event directory
+- Search plus category and fee filters
+- Sports and esports event groups
+- Accessible event cards and registration dialog
+- Custom SVG brand mark and favicon
+- Automatic GitHub Pages deployment from `main`
 
-1. Import the database:
+## Tech
+
+This is a dependency-free static site built with HTML, CSS, and vanilla JavaScript. It has no package installation or build step. Google Fonts and event photography load from external services.
+
+## Run locally
+
+You can open `index.html` directly, or serve the folder over HTTP:
 
 ```sh
-mysql -u root -p < database/schema.sql
-mysql -u root -p < database/seed.sql
+python -m http.server 8000
 ```
 
-2. Copy `.env.example` to `.env` and set database credentials.
-3. Install Composer dependencies:
+Open [http://localhost:8000](http://localhost:8000).
 
-```sh
-composer install
-```
-
-4. Start the local server:
-
-```sh
-php -S localhost:8080 -t public public/index.php
-```
-
-5. Open `http://localhost:8080`.
-
-## Tests
-
-```sh
-php tests/run.php
-```
-
-The test runner validates HTML escaping, CSRF generation, password validation, the 40-table schema and seed counts.
 ## Project structure
 
 ```text
-app/              Application classes and controllers
-config/           Environment-backed configuration
-database/         Schema, seed data and database documentation
-public/           Public web root, CSS, JavaScript and front controller
-resources/views/ Server-rendered templates
-routes/           Web and API routes
-storage/          Logs and generated certificates
-tests/            Automated local checks
+.
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   └── feature_request.yml
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/
+│       └── deploy-pages.yml
+├── assets/
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       └── main.js
+├── .editorconfig
+├── .gitignore
+├── .nojekyll
+├── CONTRIBUTING.md
+├── favicon.svg
+├── index.html
+└── README.md
 ```
 
-## Production
+## Content and registration
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for hosting, Apache, HTTPS, database, SMTP and backup instructions. A public URL cannot be claimed without domain and hosting credentials.
+The current event lineup, schedule, fees, dates, and venues are sample content. The registration dialog is a front-end demonstration: it does not send or store form submissions. Confirm event details and connect a registration service before accepting real registrations.
+
+## Deployment
+
+Changes pushed to `main` trigger the [GitHub Pages workflow](.github/workflows/deploy-pages.yml). GitHub Pages is configured to publish through GitHub Actions. The deployment workflow packages the repository root and deploys it without a build step.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and pull request guidance. Please use the repository's issue templates to report bugs or propose improvements.
