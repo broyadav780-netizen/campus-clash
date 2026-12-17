@@ -15,6 +15,8 @@ A responsive event hub for campus sports and esports. Browse the lineup, search 
 - Search plus category and fee filters
 - Sports and esports event groups
 - Accessible event cards and registration dialog
+- Local demo RSVP list with duplicate prevention, cancel, and clear actions
+- Only selected event names are saved in browser storage; contact fields are discarded and never sent
 - Custom SVG brand mark and favicon
 - Automatic GitHub Pages deployment from `main`
 
@@ -59,7 +61,7 @@ Open [http://localhost:8000](http://localhost:8000).
 
 ## Content and registration
 
-The current event lineup, schedule, fees, dates, and venues are sample content. The registration dialog is a front-end demonstration: it does not send or store form submissions. Confirm event details and connect a registration service before accepting real registrations.
+The current event lineup, schedule, fees, dates, and venues are sample content. The registration dialog is a front-end demonstration: contact details are not stored or sent; selected event names are saved in the current browser only. Entries are not received by organizers. Confirm event details and connect a real registration service before accepting registrations.
 
 ## Deployment
 

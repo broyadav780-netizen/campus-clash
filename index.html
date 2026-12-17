@@ -231,6 +231,12 @@
       <p class="schedule-note">This is a generated sample schedule using the requested two-day January 2027 window and a sample campus sports ground / esports lab venue. Replace it with confirmed event details before sharing.</p>
     </section>
 
+    <section class="demo-roster wrap" id="demo-roster" aria-labelledby="demo-roster-heading">
+      <div class="section-heading"><div><p class="eyebrow">THIS BROWSER ONLY</p><h2 id="demo-roster-heading">My demo RSVPs</h2></div><button id="clear-rsvps" class="text-link" type="button" hidden>Clear local RSVPs</button></div>
+      <p class="section-note">Saved event names only. Contact information is not retained, shared, or sent to an organizer.</p>
+      <div id="rsvp-list" class="rsvp-list" aria-live="polite"></div>
+    </section>
+
     <section class="partners wrap" id="partners" aria-labelledby="partners-heading">
       <div>
         <p class="eyebrow">Our community</p>
@@ -308,11 +314,11 @@
         </div>
       </div>
       <button class="submit-registration" type="submit">Join the roster ↗</button>
-      <p class="privacy-note">Demo only: this form does not send or store your information. Connect a registration service to accept real entries.</p>
+      <p class="privacy-note">Demo only: use example details. Name, email, and phone are used only to preview the confirmation; they are not saved or sent. Only the event name is saved on this device.</p>
     </form>
     <div class="success-state" id="registration-success" hidden aria-live="polite">
       <span class="success-mark" aria-hidden="true">✓</span>
-      <h3>You're on the roster!</h3>
+      <h3>Demo RSVP saved</h3>
       <p id="success-copy"></p>
     </div>
   </dialog>
