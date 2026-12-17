@@ -7,7 +7,7 @@ A responsive event hub for campus sports and esports. Browse the lineup, search 
 
 ## Preview
 
-**Live site:** [broyadav780-netizen.github.io/campus-clash](https://broyadav780-netizen.github.io/campus-clash/)
+**Try on a phone or laptop:** [Open the live Campus Clash demo](https://broyadav780-netizen.github.io/campus-clash/)
 
 ## Features
 
